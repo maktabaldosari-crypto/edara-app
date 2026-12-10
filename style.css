@@ -14,3 +14,57 @@
 }/* Print-ready forms aligned to the supplied receipt and customer-statement references */
 .document{background:#fff;color:#17231f;border:1px solid #263b34;padding:22px;margin:0 auto 14px;line-height:1.75;font-family:Tahoma,Arial,sans-serif;width:100%;max-width:900px}.document h2{text-align:center;font-size:23px;margin:0 0 14px;text-decoration:underline;text-underline-offset:5px}.doc-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #333;padding-bottom:12px;margin-bottom:12px}.doc-top h2{text-align:right;text-decoration:none;border:1px solid #333;padding:4px 20px;display:inline-block}.amount-box{border:1px solid #555;min-width:135px;text-align:center;padding:8px}.amount-box strong{display:block;font-size:23px}.amount-box small,.amount-box span{display:block}.doc-line{padding:7px 2px;border-bottom:1px dotted #aaa}.receipt-summary{margin-top:16px}.receipt-summary th,.receipt-summary td,.ledger th,.ledger td{border:1px solid #555!important;text-align:center!important;padding:7px 5px!important;color:#111!important}.receipt-summary th,.ledger th{background:#eee!important;font-weight:bold}.signatures{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:12px}.statement-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #333;margin-bottom:12px}.statement-head h2{text-decoration:none}.statement-info{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:1px solid #555;padding:12px;margin:12px 0 16px}.table-wrap{width:100%;overflow-x:auto}.ledger{border-collapse:collapse;width:100%;font-size:12px;min-width:680px}.statement-totals{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}.statement-totals>div{border:1px solid #555;padding:9px;display:flex;justify-content:space-between;gap:8px}.statement-totals strong{white-space:nowrap}.settlement-text{border:1px solid #555;padding:22px;margin:24px 0;text-align:center;line-height:2.2}.settlement-v2 h3{text-align:center;border:1px solid #555;padding:12px}@media(max-width:520px){.document{padding:12px}.statement-info{grid-template-columns:1fr}.statement-totals{grid-template-columns:1fr}.doc-top{gap:8px}.amount-box{min-width:105px}}
 @media print{.document{max-width:none;width:100%;border:1px solid #222!important;padding:12mm!important;margin:0!important}.statement-info{grid-template-columns:1fr 1fr!important}.ledger{min-width:0!important;font-size:9px!important}.ledger th,.ledger td{padding:4px 3px!important}.table-wrap{overflow:visible!important}.statement-totals{grid-template-columns:1fr 1fr!important}.doc-top,.statement-info,.statement-totals,.signatures{break-inside:avoid}.receipt-summary th,.ledger th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Reference-matched Arabic receipt and account statement */
+.receipt-reference,.statement-reference{font-family:Tahoma,Arial,sans-serif;color:#111;border:0;padding:8mm;max-width:190mm;min-height:0;line-height:1.55}
+.receipt-ref-head{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:10px;margin-bottom:12px}
+.receipt-ref-head h2{justify-self:center;border:1px solid #111;padding:4px 22px;margin:0;text-decoration:none;font-size:20px;white-space:nowrap}
+.receipt-date{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;font-size:14px}
+.receipt-date span{font-weight:700;text-decoration:underline}
+.receipt-amount{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;text-align:center;font-size:13px}
+.receipt-amount strong{grid-column:1/4;background:#ddd;border:1px solid #111;padding:5px 10px;font-size:18px}
+.receipt-ref-body{border:1px solid #111;padding:12px 16px 8px}
+.receipt-ref-body p{display:flex;align-items:baseline;gap:8px;min-height:30px;margin:3px 0;border-bottom:1px dotted #888;padding:3px 0;font-size:14px}
+.receipt-ref-body p b{white-space:nowrap}
+.receipt-ref-body p span{font-weight:700;flex:1}
+.receipt-ref-body .dotted{border-bottom:1px dotted #222;text-align:center}
+.receipt-reference .receipt-summary{width:100%;margin:0;border-collapse:collapse}
+.receipt-reference .receipt-summary th,.receipt-reference .receipt-summary td{border:1px solid #111!important;padding:6px 4px!important;font-size:13px}
+.receipt-signatures{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;text-align:center;font-size:13px}
+.receipt-signatures div{display:grid;gap:10px}
+.receipt-signatures span{font-weight:600}
+.receipt-notes{font-size:12px}
+.statement-reference{max-width:190mm;padding:7mm}
+.statement-ref-top{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;margin-bottom:14px}
+.statement-ref-top h2{font-size:19px;text-decoration:none;margin:0}
+.statement-ref-top span:first-child{text-align:right;font-weight:700}
+.statement-ref-info{display:grid;grid-template-columns:repeat(3,1fr);gap:7px 14px;border:2px solid #111;padding:10px 14px;margin-bottom:14px}
+.statement-ref-info div{display:flex;gap:8px;align-items:baseline;font-size:13px}
+.statement-ref-info span{font-weight:700}
+.statement-ledger{min-width:0!important;width:100%;font-size:10px!important;border-collapse:collapse}
+.statement-ledger th,.statement-ledger td{padding:6px 3px!important;font-size:10px!important}
+.statement-ref-footer{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:start;margin-top:12px}
+.statement-grand,.statement-collected{border:1px solid #111;padding:8px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px}
+.statement-grand{flex-wrap:wrap}
+.statement-grand small{width:100%;font-size:11px}
+.statement-grand strong,.statement-collected strong{font-size:16px;text-decoration:underline}
+.statement-ref-sign{display:flex;justify-content:space-between;margin-top:28px;font-size:13px;font-weight:700}
+@media(max-width:600px){
+ .receipt-ref-head{grid-template-columns:1fr 1fr}.receipt-ref-head h2{grid-column:1/3;grid-row:1}.receipt-date{grid-row:2}.receipt-amount{grid-row:2}
+ .receipt-ref-body p{flex-wrap:wrap}.receipt-signatures{grid-template-columns:1fr 1fr}
+ .statement-ref-info{grid-template-columns:1fr 1fr}.statement-ref-footer{grid-template-columns:1fr}
+}
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ .receipt-reference,.statement-reference{width:190mm!important;max-width:190mm!important;min-height:0!important;padding:0!important;margin:0 auto!important;border:0!important}
+ .receipt-ref-body,.statement-ref-info,.statement-ref-footer,.receipt-signatures,.statement-ref-sign{break-inside:avoid}
+ .receipt-reference .receipt-summary th,.statement-ledger th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .statement-ledger{font-size:9px!important}
+ .statement-ledger th,.statement-ledger td{font-size:9px!important;padding:5px 2px!important}
+}
+
+/* Payment editing controls */
+.edit-payment-form{background:#fff;border:1px solid #dce5e0;border-radius:14px;padding:14px;margin-top:12px}
+.edit-payment-form .item-actions{margin-top:14px}
+#paymentHistory .item-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+#paymentHistory .item-actions button{padding:8px 12px;font-size:12px}
