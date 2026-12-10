@@ -57,14 +57,14 @@ function showReceipt(p){
    <div class="receipt-amount"><div><span>ريال</span><strong>${money(p.amount).replace(/٫/g,",")}</strong></div><div><span>هللة</span><strong class="halala-box">${String(Math.round((Number(p.amount)%1)*100)).padStart(2,"0")}</strong></div></div>
   </div>
   <div class="receipt-ref-body">
-   <div class="receipt-line"><b>استلمنا من المكرم</b><span>${esc(cu.name||"—")}</span><b>رقم العقد</b><span>${esc(c.number)}</span></div>
-   <div class="receipt-line"><b>مبلغ وقدره</b><span>${esc(amountWords(p.amount))}</span></div>
-   <div class="receipt-line"><b>وذلك عن</b><span>${esc(c.goods||"أقساط شهرية")}</span><b>لحساب</b><span>${esc(investor||"—")}</span></div>
-   <div class="receipt-line"><b>طريقة السداد</b><span>${esc(p.method||"—")}</span><b>رقم الشيك</b><span>${esc(reference)}</span></div>
-   <div class="receipt-line"><b>اسم البنك</b><span>${esc(payer||"—")}</span><b>رقم الوصل</b><span>${esc(p.number)}</span></div>
+   <div class="receipt-row receipt-row-four"><b>استلمنا من المكرم</b><span>${esc(cu.name||"—")}</span><b>رقم العقد</b><span>${esc(c.number)}</span></div>
+   <div class="receipt-row receipt-row-two"><b>مبلغ وقدره</b><span>${esc(amountWords(p.amount))}</span></div>
+   <div class="receipt-row receipt-row-four"><b>وذلك عن</b><span>${esc(c.goods||"أقساط شهرية")}</span><b>لحساب</b><span>${esc(investor||"—")}</span></div>
+   <div class="receipt-row receipt-row-four"><b>طريقة السداد</b><span>${esc(p.method||"—")}</span><b>رقم الشيك</b><span>${esc(reference)}</span></div>
+   <div class="receipt-row receipt-row-four"><b>اسم البنك</b><span>${esc(payer||"—")}</span><b>رقم الوصل</b><span>${esc(p.number)}</span></div>
   </div>
   <table class="receipt-summary"><thead><tr><th>المبلغ الإجمالي</th><th>القسط</th><th>المبلغ الواصل</th><th>الباقي</th><th>رقم القسط</th></tr></thead><tbody><tr><td>${money(c.amount)}</td><td>${money(p.amount)}</td><td>${money(collected)}</td><td>${money(bal)}</td><td>${idx}${totalInstallments?` / ${totalInstallments}`:""}</td></tr></tbody></table>
-  <div class="receipt-signatures"><div><b>المستلم</b><span>....................................</span></div><div><b>المحاسب</b><span>....................................</span></div><div><b>المدير العام</b><span>محمد منصور</span></div><div><b>التاريخ</b><span>${esc(p.date)}</span></div></div>
+  <div class="receipt-signatures"><div><b>التاريخ</b><span>${esc(p.date)}</span></div><div><b>المستلم</b><span>................................</span></div><div><b>المحاسب</b><span>................................</span></div><div><b>المدير العام</b><span>محمد منصور</span></div></div>
   ${p.notes?`<p class="receipt-notes">ملاحظات: ${esc(p.notes)}</p>`:""}</article><button class="printbtn" onclick="window.print()">طباعة / حفظ PDF</button>`)
 }
 function amountWords(value){
