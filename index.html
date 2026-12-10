@@ -37,7 +37,7 @@
 <section id="payments" class="screen">
 <h2>التحصيل والسداد</h2>
 <form id="paymentForm" class="panel">
-<label>العقد<select name="contractId" required></select></label><label>مبلغ السداد<input name="amount" type="number" min=".01" step=".01" required></label><label>تاريخ السداد<input name="date" type="date" required></label><label>طريقة السداد<select name="method"><option>نقدًا</option><option>تحويل بنكي</option><option>شبكة</option><option>أخرى</option></select></label><textarea name="notes" placeholder="ملاحظات"></textarea><button>تسجيل السداد وإصدار سند قبض</button>
+<label>العقد<select name="contractId" required></select></label><label>مبلغ السداد<input name="amount" type="number" min=".01" step=".01" required></label><label>تاريخ السداد<input name="date" type="date" required></label><label>طريقة السداد<select name="method"><option>سداد نقدي</option><option>تحويل بنكي</option><option>شبكة</option><option>شيك</option><option>أخرى</option></select></label><label>اسم دافع النقود / البنك<input name="payer" placeholder="اسم الدافع أو البنك"></label><label>رقم الشيك / التحويل / مرجع الإيداع<input name="reference" placeholder="رقم الشيك أو مرجع التحويل"></label><textarea name="notes" placeholder="ملاحظات"></textarea><button>تسجيل السداد وإصدار سند قبض</button>
 </form>
 <div class="panel"><h3>خصم / تسوية مستقلة</h3><form id="discountForm"><label>العقد<select name="contractId" required></select></label><label>قيمة الخصم<input name="amount" type="number" min=".01" step=".01" required></label><label>التاريخ<input name="date" type="date" required></label><input name="reason" placeholder="سبب الخصم" required><input name="responsible" placeholder="المسؤول"><button class="secondary">حفظ الخصم</button></form></div>
 <div id="paymentHistory"></div>
