@@ -26,7 +26,7 @@ let num=f.get("number").trim()||"ED-"+String(data.seq.contract++).padStart(5,"0"
 data.contracts.push({id:id(),number:num,customerId:f.get("customerId"),goods:f.get("goods"),seller:f.get("seller"),amount,down,plan,schedule:sched,notes:f.get("notes"),created:today(),archived:false});e.target.reset();e.target.classList.add("hidden");save();toast("تم إنشاء العقد")};
 function addMonths(date,n){let d=new Date(date+"T12:00:00");let day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);let last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return d.toISOString().slice(0,10)}
 $("#paymentForm [name=date]").value=today();$("#discountForm [name=date]").value=today();
-$("#paymentForm").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),c=contract(f.get("contractId")),amt=+f.get("amount");if(!c||amt<=0)return;if(amt>remaining(c)+.001){toast("مبلغ السداد أكبر من المتبقي على العقد");return}let p={id:id(),contractId:c.id,number:nextReceiptNumber(),amount:amt,date:f.get("date"),method:f.get("method"),payer:f.get("payer")||"",reference:f.get("reference")||"",bank:f.get("payer")||"",checkNumber:f.get("reference")||"",notes:f.get("notes"),createdAt:Date.now()};data.payments.push(p);allocate(c,amt);e.target.reset();e.target.querySelector('[name=date]').value=today();save();showReceipt(p);};
+$("#paymentForm").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),c=contract(f.get("contractId")),amt=+f.get("amount");if(!c||amt<=0)return;if(amt>remaining(c)+.001){toast("مبلغ السداد أكبر من المتبقي على العقد");return}let p={id:id(),contractId:c.id,number:nextReceiptNumber(),amount:amt,date:f.get("date"),method:f.get("method"),investor:f.get("investor")||"",payer:f.get("payer")||"",reference:f.get("reference")||"",bank:f.get("payer")||"",checkNumber:f.get("reference")||"",notes:f.get("notes"),createdAt:Date.now()};data.payments.push(p);allocate(c,amt);e.target.reset();e.target.querySelector('[name=date]').value=today();save();showReceipt(p);};
 function allocate(c,amt){let left=amt;for(let s of c.schedule||[]){let due=s.amount-s.paid;if(due>0&&left>0){let n=Math.min(due,left);s.paid=Math.round((s.paid+n)*100)/100;left=Math.round((left-n)*100)/100}}}
 function rebuildSchedule(contractId){let c=contract(contractId);if(!c)return;(c.schedule||[]).forEach(s=>s.paid=0);data.payments.filter(p=>p.contractId===contractId).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.createdAt||0)-(b.createdAt||0)).forEach(p=>allocate(c,Number(p.amount)||0));}
 function editPayment(pid){let p=data.payments.find(x=>x.id===pid);if(!p)return;let c=contract(p.contractId);if(!c)return;modal(`<h2>تعديل سند القبض رقم ${esc(p.number)}</h2><form id="editPaymentForm" class="edit-payment-form"><label>تاريخ السداد<input name="date" type="date" value="${esc(p.date||today())}" required></label><label>مبلغ السداد<input name="amount" type="number" min="0.01" step="0.01" value="${Number(p.amount)||0}" required></label><label>طريقة السداد<input name="method" value="${esc(p.method||'')}"></label><label>اسم الدافع / البنك<input name="payer" value="${esc(p.payer||p.bank||'')}"></label><label>رقم الشيك / المرجع<input name="reference" value="${esc(p.reference||p.checkNumber||'')}"></label><label>ملاحظات<textarea name="notes">${esc(p.notes||'')}</textarea></label><div class="item-actions"><button type="submit">حفظ التعديل</button><button type="button" class="muted" onclick="document.getElementById('modal').classList.add('hidden')">إلغاء</button></div></form>`);$('#editPaymentForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),amt=Number(f.get('amount')),other=data.payments.filter(x=>x.contractId===c.id&&x.id!==pid).reduce((sum,x)=>sum+Number(x.amount||0),0),max=Math.max(0,Number(c.amount)-Number(c.down||0)-discounted(c.id)-other);if(!Number.isFinite(amt)||amt<=0||amt>max+.001){toast('مبلغ السداد يتجاوز المتبقي المتاح لهذا العقد');return}let before={...p};Object.assign(p,{date:f.get('date'),amount:amt,method:f.get('method'),payer:f.get('payer'),bank:f.get('payer'),reference:f.get('reference'),checkNumber:f.get('reference'),notes:f.get('notes'),updatedAt:Date.now()});data.audit=data.audit||[];data.audit.push({action:'edit_payment',paymentId:pid,number:p.number,at:Date.now(),before,after:{...p}});rebuildSchedule(c.id);save();$('#modal').classList.add('hidden');toast('تم تعديل السند وتحديث رصيد العقد');};}
@@ -49,23 +49,23 @@ function showReceipt(p){
  let paymentsForContract=data.payments.filter(x=>x.contractId===c.id).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
  let idx=paymentsForContract.findIndex(x=>x.id===p.id)+1;
  let collected=paid(c.id),bal=remaining(c),totalInstallments=c.schedule?.length||0;
- let payer=p.payer||p.bank||"—",reference=p.reference||p.checkNumber||"—";
+ let payer=p.payer||p.bank||"",investor=p.investor||"",reference=p.reference||p.checkNumber||"0000";
  modal(`<article class="document receipt receipt-reference" dir="rtl" id="printArea">
- <div class="receipt-ref-head">
-   <div class="receipt-date"><b>التاريخ</b><span>${esc(p.date)}</span><b>رقم السند</b><span>${esc(p.number)}</span></div>
+  <div class="receipt-ref-head">
+   <div class="receipt-date"><div><b>التاريخ</b><span>${esc(p.date)}</span></div><div><b>رقم السند</b><span>${esc(p.number)}</span></div></div>
    <h2>سند قبض</h2>
-   <div class="receipt-amount"><span>ريال</span><strong>${money(p.amount)}</strong><span>هللة</span></div>
- </div>
- <div class="receipt-ref-body">
-  <p><b>استلمنا من المكرم</b><span>${esc(cu.name||"—")}</span><b>رقم العقد</b><span>${esc(c.number)}</span></p>
-  <p><b>مبلغ وقدره</b><span class="dotted">${esc(amountWords(p.amount))}</span></p>
-  <p><b>وذلك عن</b><span>${esc(c.goods||"أقساط شهرية")}</span><b>لحساب</b><span>${esc(c.seller||"—")}</span></p>
-  <p><b>طريقة السداد</b><span>${esc(p.method||"—")}</span><b>رقم الشيك</b><span>${esc(reference)}</span></p>
-  <p><b>اسم البنك / الدافع</b><span>${esc(payer)}</span><b>رقم الوصل</b><span>${esc(p.number)}</span></p>
- </div>
- <table class="receipt-summary"><thead><tr><th>المبلغ الإجمالي</th><th>القسط</th><th>المبلغ الواصل</th><th>الباقي</th><th>رقم القسط</th></tr></thead><tbody><tr><td>${money(c.amount)}</td><td>${money(p.amount)}</td><td>${money(collected)}</td><td>${money(bal)}</td><td>${idx}${totalInstallments?` / ${totalInstallments}`:''}</td></tr></tbody></table>
- <div class="receipt-signatures"><div><b>المستلم</b><span>________________________</span></div><div><b>المحاسب</b><span>________________________</span></div><div><b>المدير العام</b><span>محمد منصور</span></div><div><b>التاريخ</b><span>${esc(p.date)}</span></div></div>
- ${p.notes?`<p class="receipt-notes">ملاحظات: ${esc(p.notes)}</p>`:''}</article><button class="printbtn" onclick="window.print()">طباعة / حفظ PDF</button>`)
+   <div class="receipt-amount"><div><span>ريال</span><strong>${money(p.amount).replace(/٫/g,",")}</strong></div><div><span>هللة</span><strong class="halala-box">${String(Math.round((Number(p.amount)%1)*100)).padStart(2,"0")}</strong></div></div>
+  </div>
+  <div class="receipt-ref-body">
+   <div class="receipt-line"><b>استلمنا من المكرم</b><span>${esc(cu.name||"—")}</span><b>رقم العقد</b><span>${esc(c.number)}</span></div>
+   <div class="receipt-line"><b>مبلغ وقدره</b><span>${esc(amountWords(p.amount))}</span></div>
+   <div class="receipt-line"><b>وذلك عن</b><span>${esc(c.goods||"أقساط شهرية")}</span><b>لحساب</b><span>${esc(investor||"—")}</span></div>
+   <div class="receipt-line"><b>طريقة السداد</b><span>${esc(p.method||"—")}</span><b>رقم الشيك</b><span>${esc(reference)}</span></div>
+   <div class="receipt-line"><b>اسم البنك</b><span>${esc(payer||"—")}</span><b>رقم الوصل</b><span>${esc(p.number)}</span></div>
+  </div>
+  <table class="receipt-summary"><thead><tr><th>المبلغ الإجمالي</th><th>القسط</th><th>المبلغ الواصل</th><th>الباقي</th><th>رقم القسط</th></tr></thead><tbody><tr><td>${money(c.amount)}</td><td>${money(p.amount)}</td><td>${money(collected)}</td><td>${money(bal)}</td><td>${idx}${totalInstallments?` / ${totalInstallments}`:""}</td></tr></tbody></table>
+  <div class="receipt-signatures"><div><b>المستلم</b><span>....................................</span></div><div><b>المحاسب</b><span>....................................</span></div><div><b>المدير العام</b><span>محمد منصور</span></div><div><b>التاريخ</b><span>${esc(p.date)}</span></div></div>
+  ${p.notes?`<p class="receipt-notes">ملاحظات: ${esc(p.notes)}</p>`:""}</article><button class="printbtn" onclick="window.print()">طباعة / حفظ PDF</button>`)
 }
 function amountWords(value){
  const n=Math.round((Number(value)||0)*100)/100,whole=Math.floor(n),halala=Math.round((n-whole)*100);
