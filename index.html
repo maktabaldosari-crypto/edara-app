@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b35"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>إدارة</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><small>نظام إدارة التقسيط</small><h1>إدارة</h1></div><button id="backupBtn" class="outline">نسخة احتياطية</button></header>
+<nav id="tabs">
+<button data-tab="home" class="active">الرئيسية</button><button data-tab="customers">العملاء</button><button data-tab="contracts">العقود</button><button data-tab="payments">التحصيل</button><button data-tab="reports">التقارير</button>
+</nav>
+<main>
+<section id="home" class="screen active">
+<div class="hero"><span>إجمالي المتبقي</span><strong id="totalRemaining">0.00</strong><small>ريال سعودي</small></div>
+<div class="stats"><article><small>العملاء</small><b id="customerCount">0</b></article><article><small>العقود النشطة</small><b id="contractCount">0</b></article><article><small>إجمالي المحصل</small><b id="totalPaid">0.00</b></article></div>
+<div class="panel"><h2>إجراءات سريعة</h2><div class="actions"><button data-go="customers">إضافة عميل</button><button data-go="contracts">إنشاء عقد</button><button data-go="payments">تسجيل سداد</button></div></div>
+<div class="panel"><h2>آخر العمليات</h2><div id="recent"></div></div>
+</section>
+<section id="customers" class="screen">
+<div class="section-head"><h2>دفتر العملاء</h2><button id="addCustomer">+ عميل جديد</button></div>
+<input id="customerSearch" placeholder="ابحث بالاسم أو الجوال">
+<div id="customerList"></div>
+<form id="customerForm" class="panel hidden">
+<h3>بيانات العميل</h3><input name="name" placeholder="اسم العميل" required><input name="phone" placeholder="رقم الجوال" inputmode="tel"><input name="identity" placeholder="رقم الهوية (اختياري)"><textarea name="notes" placeholder="ملاحظات"></textarea><div class="actions"><button>حفظ العميل</button><button type="button" class="muted" data-cancel="customerForm">إلغاء</button></div>
+</form>
+</section>
+<section id="contracts" class="screen">
+<div class="section-head"><h2>العقود</h2><button id="addContract">+ عقد جديد</button></div>
+<input id="contractSearch" placeholder="ابحث برقم العقد أو اسم العميل">
+<div id="contractList"></div>
+<form id="contractForm" class="panel hidden">
+<h3>إنشاء عقد مستقل</h3><label>العميل<select name="customerId" required></select></label><input name="number" placeholder="رقم العقد (اتركه تلقائيًا)"><input name="goods" placeholder="السلعة / وصف العقد"><input name="seller" placeholder="اسم البائع"><label>قيمة العقد<input name="amount" type="number" min="0.01" step=".01" required></label><label>المقدم<input name="down" type="number" min="0" step=".01" value="0"></label><label>نظام الأقساط<select name="plan"><option value="fixed">أقساط شهرية ثابتة</option><option value="variable">جدول أقساط متغير</option></select></label><div id="fixedFields"><label>عدد الأشهر<input name="months" type="number" min="1" value="12"></label><label>تاريخ أول قسط<input name="firstDate" type="date"></label></div><div id="variableFields" class="hidden"><p class="hint">اكتب قيمة كل قسط في سطر منفصل، وسيتم توزيع تواريخها شهريًا من تاريخ أول قسط.</p><textarea name="schedule" placeholder="500&#10;700&#10;600"></textarea><label>تاريخ أول قسط<input name="variableDate" type="date"></label></div><textarea name="notes" placeholder="ملاحظات العقد"></textarea><div class="actions"><button>حفظ العقد</button><button type="button" class="muted" data-cancel="contractForm">إلغاء</button></div>
+</form>
+</section>
+<section id="payments" class="screen">
+<h2>التحصيل والسداد</h2>
+<form id="paymentForm" class="panel">
+<label>العقد<select name="contractId" required></select></label><label>مبلغ السداد<input name="amount" type="number" min=".01" step=".01" required></label><label>تاريخ السداد<input name="date" type="date" required></label><label>طريقة السداد<select name="method"><option>نقدًا</option><option>تحويل بنكي</option><option>شبكة</option><option>أخرى</option></select></label><textarea name="notes" placeholder="ملاحظات"></textarea><button>تسجيل السداد وإصدار سند قبض</button>
+</form>
+<div class="panel"><h3>خصم / تسوية مستقلة</h3><form id="discountForm"><label>العقد<select name="contractId" required></select></label><label>قيمة الخصم<input name="amount" type="number" min=".01" step=".01" required></label><label>التاريخ<input name="date" type="date" required></label><input name="reason" placeholder="سبب الخصم" required><input name="responsible" placeholder="المسؤول"><button class="secondary">حفظ الخصم</button></form></div>
+<div id="paymentHistory"></div>
+</section>
+<section id="reports" class="screen">
+<h2>التقارير وكشوف الحساب</h2><div id="reportContracts"></div>
+<div class="panel"><h3>نسخ البيانات</h3><p class="hint">البيانات محفوظة على هذا الآيفون فقط. احتفظ بنسخة احتياطية في مكان آمن بانتظام.</p><button id="exportBtn">تصدير نسخة احتياطية</button><label class="filelabel">استعادة نسخة احتياطية<input id="importFile" type="file" accept="application/json"></label></div>
+</section>
+</main>
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
